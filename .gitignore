@@ -1,0 +1,20 @@
+# Secrets & credentials
+*.env
+.env
+credentials.json
+*.pem
+*.key
+
+# Azure CLI cache
+.azure/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Temp files
+*.tmp
+*.log
