@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt – Statement of Account | Matthew Archi PE Architectural Firm</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #111;
+      background: #fff;
+    }
+
+    .page {
+      width: 816px;
+      min-height: 1056px;
+      margin: 0 auto;
+      padding: 36px 44px 40px 44px;
+      background: #fff;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid #7b1f22;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .firm-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .firm-seal {
+      width: 58px;
+      height: 58px;
+      border: 3px solid #7b1f22;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: bold;
+      color: #7b1f22;
+      text-align: center;
+      line-height: 1.2;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+
+    .firm-name {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .firm-name h1 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #7b1f22;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .firm-name h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #7b1f22;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 1px;
+    }
+
+    .firm-contact {
+      font-size: 9px;
+      color: #444;
+      margin-top: 5px;
+      line-height: 1.6;
+    }
+
+    .doc-title-block {
+      text-align: right;
+    }
+
+    .doc-title-block .receipt-label {
+      font-size: 28px;
+      font-weight: 900;
+      color: #7b1f22;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .doc-title-block .statement-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ── TO / DOCUMENT INFO ROW ── */
+    .info-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .to-block {
+      flex: 1;
+    }
+
+    .to-block .section-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #7b1f22;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1.5px solid #7b1f22;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .to-block .to-name {
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .to-block p {
+      font-size: 10px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .doc-info-block {
+      flex: 1.4;
+    }
+
+    .doc-info-block .section-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #7b1f22;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1.5px solid #7b1f22;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .doc-info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .doc-info-table td {
+      font-size: 10px;
+      padding: 2px 6px 2px 0;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .doc-info-table td:first-child {
+      font-weight: 700;
+      color: #444;
+      white-space: nowrap;
+      width: 110px;
+    }
+
+    /* ── SERVICE DESCRIPTION ── */
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      background: #7b1f22;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .service-desc {
+      flex: 1;
+    }
+
+    .service-desc .service-name {
+      font-weight: 700;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .service-desc .service-detail {
+      font-size: 10px;
+      color: #333;
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .payment-box {
+      min-width: 160px;
+      text-align: right;
+    }
+
+    .payment-box table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .payment-box table td {
+      font-size: 10px;
+      padding: 2px 4px;
+      line-height: 1.7;
+    }
+
+    .payment-box table td:first-child {
+      font-weight: 700;
+      color: #444;
+      text-align: left;
+    }
+
+    .payment-box table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* ── REMITTANCE HISTORY ── */
+    .remittance-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+
+    .remittance-table th {
+      font-size: 9px;
+      font-weight: 700;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 8px;
+      border-bottom: 1.5px solid #ccc;
+      text-align: left;
+    }
+
+    .remittance-table th:last-child,
+    .remittance-table td:last-child {
+      text-align: right;
+    }
+
+    .remittance-table td {
+      font-size: 10px;
+      padding: 6px 8px 4px;
+      vertical-align: top;
+      border-bottom: 1px solid #eee;
+      line-height: 1.5;
+    }
+
+    .remittance-table td .txn-sub {
+      font-size: 9px;
+      color: #555;
+      font-style: italic;
+    }
+
+    .remittance-table td .cleared {
+      color: #2a6e2a;
+      font-weight: 600;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+      border-top: 2px solid #7b1f22;
+      padding-top: 6px;
+    }
+
+    .total-row table {
+      border-collapse: collapse;
+    }
+
+    .total-row table td {
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+
+    .total-row table td:first-child {
+      font-weight: 700;
+      color: #7b1f22;
+      text-align: left;
+    }
+
+    .total-row table td:last-child {
+      font-weight: 900;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    /* ── NOTICE BOX ── */
+    .notice-box {
+      border: 1.5px solid #bbb;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      background: #fafafa;
+    }
+
+    .notice-box .notice-title {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #7b1f22;
+      margin-bottom: 6px;
+    }
+
+    .notice-box p {
+      font-size: 9.5px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1.5px solid #7b1f22;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 9.5px;
+      color: #555;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="firm-block">
+      <div class="firm-seal">MATTHEW<br>ARCHI<br>PE<br>ARCH.</div>
+      <div class="firm-name">
+        <h1>Matthew Archi PE</h1>
+        <h2>Architectural Firm</h2>
+        <div class="firm-contact">
+          Matthew Archi, PE<br>
+          Licensed Professional Engineer<br>
+          estimates@matthewarchipe.com
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-title-block">
+      <div class="receipt-label">Receipt</div>
+      <div class="statement-label">Statement of Account</div>
+    </div>
+  </div>
+
+  <!-- TO / DOCUMENT INFO -->
+  <div class="info-row">
+    <div class="to-block">
+      <div class="section-label">To:</div>
+      <p class="to-name">Solutions LLC</p>
+      <p>Central Accounting Department</p>
+      <p>estimates@dcrsolutions.com</p>
+    </div>
+
+    <div class="doc-info-block">
+      <div class="section-label">Document Information</div>
+      <table class="doc-info-table">
+        <tr>
+          <td>Project:</td>
+          <td>6995 Connell Rd. / Deliverance United</td>
+        </tr>
+        <tr>
+          <td>Date:</td>
+          <td>June 12, 2026</td>
+        </tr>
+        <tr>
+          <td>Order Number:</td>
+          <td>#FO314B1A</td>
+        </tr>
+        <tr>
+          <td>Account Status:</td>
+          <td>Active Sub</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SERVICE DESCRIPTION -->
+  <div class="section-block">
+    <div class="section-title">Service Description / Project Scope</div>
+    <div class="service-row">
+      <div class="service-desc">
+        <div class="service-name">Structural Calculations &amp; Professional Engineering (PE) Seal (Draw 1 &amp; 2)</div>
+        <p class="service-detail">
+          Comprehensive load-bearing analysis, wind-load calculations, structural framing evaluation, and regional
+          code made cross-referencing required for the execution of official municipal permitting documents.
+        </p>
+      </div>
+      <div class="payment-box">
+        <table>
+          <tr>
+            <td>Payment:</td>
+            <td>$1,291.25</td>
+          </tr>
+          <tr>
+            <td>Disb.:</td>
+            <td>$0.00</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSACTION REMITTANCE HISTORY -->
+  <div class="section-block">
+    <div class="section-title">Transaction Remittance History</div>
+    <table class="remittance-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>March 19, 2026</td>
+          <td>
+            Initial Project Deposit<br>
+            <span class="txn-sub">Bank of America Card *3299 — <span class="cleared">Cleared</span></span>
+          </td>
+          <td>$791.25</td>
+        </tr>
+        <tr>
+          <td>May 12, 2026</td>
+          <td>
+            Milestone Sequence Payout<br>
+            <span class="txn-sub">Bank of America Card *3299 — <span class="cleared">Cleared</span></span>
+          </td>
+          <td>$500.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total-row">
+      <table>
+        <tr>
+          <td>Total Payments Received:</td>
+          <td>$1,291.25</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice-box">
+    <div class="notice-title">Internal Accounting Verification &amp; Redaction Notice:</div>
+    <p>
+      In accordance with standard general contracting procedures, all wholesale processing transaction IDs, merchant account
+      numbers, and proprietary subcontractor digital platform branding have been securely masked by DCR Solutions central
+      accounting. This document serves as administrative verification for the owner and their lending institution that the
+      professional services contracted with Matthew Archi PE Architectural Firm is active, funded to date, and progressing
+      on schedule.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Thank you for your business. For billing disputes or contract management inquiries, contact Central Accounting.
+  </div>
+
+</div>
+</body>
+</html>
